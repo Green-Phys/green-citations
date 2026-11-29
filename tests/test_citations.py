@@ -25,6 +25,19 @@ class CitationPolicyTests(unittest.TestCase):
         self.assertEqual(len(dois), len(set(dois)))
 
 
+    def test_draft_notes_are_not_published(self):
+        policy, papers = generate_citations.load()
+        text = generate_citations.markdown(policy, papers)
+        self.assertNotIn("review-required", text)
+        self.assertNotIn("Policy status", text)
+        if policy["policy-status"] != "approved":
+            self.assertNotIn(policy["policy-note"], text)
+        for component in policy["components"].values():
+            note = component.get("method-mapping-note")
+            if note and component["method-mapping-status"] != "approved":
+                self.assertNotIn(note, text)
+
+
 if __name__ == "__main__":
     unittest.main()
 
