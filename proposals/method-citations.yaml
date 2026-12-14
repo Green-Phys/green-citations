@@ -176,7 +176,7 @@ components:
         questions: []
 
       seet:
-        status: review-required
+        status: resolved
         proposed:
           - publication: seet-framework-2017
             role: finite-temperature-framework
@@ -197,12 +197,12 @@ components:
             role: green-implementation
             when: GREEN supplies the weak-coupling or embedding workflow
         rationale: >-
-          Lan et al. describe molecular SEET with GF2, and Rusakov et al.
-          describe fully self-consistent periodic SEET with GF2. The proposed
-          citation follows the weak method and impurity solver used for either
-          SEET or FSC_SEET. green-seet-solvers links its ED executable to EDLib.
-        questions:
-          - Do the SEET maintainers approve these route-specific citations for both loop settings?
+          Zgid and Gull is the framework paper for every SEET calculation. Lan
+          et al. describe molecular SEET with GF2, and Rusakov et al. describe
+          fully self-consistent periodic SEET with GF2. The same citations apply
+          to SEET and FSC_SEET; they follow the weak method and impurity solver
+          used. green-seet-solvers links its ED executable to EDLib.
+        questions: []
 
       diis:
         status: resolved
